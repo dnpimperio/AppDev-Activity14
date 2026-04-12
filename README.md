@@ -24,7 +24,7 @@
 
 #### Screenshots
 
-[Login Page]("https://github.com/dnpimperio/AppDev-Activity14/blob/master/screenshots/signin.png?raw=true")
-[Signup Page]("https://github.com/dnpimperio/AppDev-Activity14/blob/master/screenshots/signup.png?raw=true")
-[Main Dashboard]("https://github.com/dnpimperio/AppDev-Activity14/blob/master/screenshots/maindashboard.png?raw=true")
-[NetworkingEvents]("https://github.com/dnpimperio/AppDev-Activity14/blob/master/screenshots/networking.png?raw=true")
+![Login Page](/screenshots/signin.png?raw=true)
+![Signup Page](/screenshots/signup.png?raw=true)
+![Main Dashboard](/screenshots/maindashboard.png?raw=true)
+![NetworkingEvents](/screenshots/networking.png?raw=true)
