@@ -24,4 +24,7 @@
 
 #### Screenshots
 
-[Login Page]("https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#images")
+[Login Page]("https://github.com/dnpimperio/AppDev-Activity14/blob/master/screenshots/signin.png?raw=true")
+[Signup Page]("https://github.com/dnpimperio/AppDev-Activity14/blob/master/screenshots/signup.png?raw=true")
+[Main Dashboard]("https://github.com/dnpimperio/AppDev-Activity14/blob/master/screenshots/maindashboard.png?raw=true")
+[NetworkingEvents]("https://github.com/dnpimperio/AppDev-Activity14/blob/master/screenshots/networking.png?raw=true")
