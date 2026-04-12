@@ -6,21 +6,14 @@
 
 #### Installation
 
-To replicate and run this project follow the following steps using Windows Powershell:
-
-```bash
-winget install OpenJS.NodeJS.LTS
-nvm install lts
-nvm use lts
-<clone repo link here>
-<...>
-<...>
-npm run dev
-```
+1. Navigate to the src directory
+2. Start the development server using Python (recommended) or using Node.js (http-server)
+3. Open the application in your browser
+4. Login with demo credentials (any credentials will work since theres no CRUD functionality at the moment. This is just for demonstration purposes only.)
 
 ### AI Tools:
 
-1. Github CoPilot in VS Code
+1. Github Copilot in VS Code
 2. Claude Haiku 4.5
 
 ### Prompt:
@@ -31,4 +24,4 @@ npm run dev
 
 #### Screenshots
 
-Create an image folder in your root directory and place all screenshots their. You can use the image tag to show the image. Follow this [link]("https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#images")
+[Login Page]("https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#images")
