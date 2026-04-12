@@ -1,0 +1,53 @@
+<div class="notifications-page">
+    <div class="notifications-panel">
+        <!-- Panel Header -->
+        <div class="notifications-header">
+            <div class="header-left">
+                <h2>Notifications</h2>
+                <span class="unread-count" ng-if="getUnreadCount() > 0">{{getUnreadCount()}} unread</span>
+            </div>
+            <div class="header-actions">
+                <a href="" class="mark-all-read" ng-click="markAllAsRead()" ng-if="getUnreadCount() > 0">
+                    ✓ Mark all read
+                </a>
+                <button class="close-btn" title="Close">&times;</button>
+            </div>
+        </div>
+
+        <div class="notifications-divider"></div>
+
+        <!-- Notifications List -->
+        <div class="notifications-list">
+            <div class="notification-item" 
+                 ng-repeat="notif in notifications" 
+                 ng-class="{unread: !notif.read}"
+                 ng-click="markAsRead(notif)">
+                
+                <!-- Icon -->
+                <div class="notification-icon" ng-style="{'background-color': getNotificationIcon(notif.type).color}">
+                    {{getNotificationIcon(notif.type).emoji}}
+                </div>
+
+                <!-- Content -->
+                <div class="notification-content">
+                    <h3 class="notification-title">{{notif.title || notif.message}}</h3>
+                    <p class="notification-description">{{notif.description || notif.message}}</p>
+                    <span class="notification-time">{{getTimeAgo(notif.date)}}</span>
+                </div>
+
+                <!-- Unread Indicator -->
+                <div class="unread-indicator" ng-if="!notif.read"></div>
+
+                <!-- Delete Button -->
+                <button class="delete-btn" ng-click="deleteNotification($index)" title="Delete">
+                    ×
+                </button>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div ng-if="notifications.length === 0" class="empty-state">
+            <p>🔔 No notifications yet</p>
+        </div>
+    </div>
+</div>

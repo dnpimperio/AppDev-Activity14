@@ -1,0 +1,51 @@
+<div class="chat-page">
+    <div class="chat-container">
+        <!-- Chat Threads List -->
+        <div class="chat-threads">
+            <h2>Conversations</h2>
+            <div class="thread-list">
+                <div class="thread-item" 
+                     ng-repeat="thread in chatThreads"
+                     ng-click="selectThread(thread)"
+                     ng-class="{active: selectedThread === thread, unread: thread.unread > 0}">
+                    <h3>{{thread.name}}</h3>
+                    <p class="last-message">{{thread.lastMessage}}</p>
+                    <small>{{thread.lastMessageTime | date:'short'}}</small>
+                    <span class="unread-badge" ng-if="thread.unread > 0">{{thread.unread}}</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Chat Window -->
+        <div class="chat-window" ng-if="selectedThread">
+            <div class="chat-header">
+                <h2>{{selectedThread.name}}</h2>
+                <p class="thread-members">Members: {{selectedThread.members.join(', ')}}</p>
+            </div>
+            
+            <div class="messages-container">
+                <div class="message" ng-repeat="message in messages" ng-class="{own: message.isOwn}">
+                    <div class="message-bubble">
+                        <p class="message-sender">{{message.from}}</p>
+                        <p class="message-text">{{message.message}}</p>
+                        <small class="message-time">{{message.time}}</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input">
+                <form ng-submit="sendMessage()">
+                    <input type="text" 
+                           ng-model="messageText"
+                           placeholder="Type your message..."
+                           class="message-input">
+                    <button type="submit" class="btn btn-primary">Send</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="empty-state" ng-if="!selectedThread">
+            <p>Select a conversation to start chatting</p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,53 @@
+<div class="news-page">
+    <!-- Header -->
+    <div class="news-header">
+        <h1>News & Updates</h1>
+        <p>Stay informed with the latest from AdDU</p>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <md-tabs md-selected="0">
+        <md-tab ng-repeat="category in categories" label="{{category}}">
+            <!-- Featured Stories (only show on "All News") -->
+            <div ng-if="category === 'All News' && featuredStories.length > 0">
+                <h2 style="padding: 20px 0 10px 0; color: #1e3a8a;">Featured Stories</h2>
+                <div ng-repeat="story in featuredStories">
+                    <md-card style="margin: 16px 0;">
+                        <img ng-src="{{story.image}}" class="md-card-image" style="width: 100%; height: 200px; object-fit: cover;">
+                        <md-card-content>
+                            <md-chip ng-style="{backgroundColor: story.categoryColor}">
+                                {{story.category}}
+                            </md-chip>
+                            <p style="color: #999; font-size: 12px; margin: 8px 0;">{{story.date | date:'MMM d, y'}}</p>
+                            <h3 style="margin: 8px 0; color: #1e3a8a;">{{story.title}}</h3>
+                            <p>{{story.description}}</p>
+                        </md-card-content>
+                    </md-card>
+                </div>
+            </div>
+
+            <!-- News List for Selected Category -->
+            <div>
+                <div ng-repeat="article in (category === 'All News' ? newsList : (newsList | filter:{category:category}))">
+                    <md-card style="margin: 16px 0; cursor: pointer;" ng-click="readMore(article)">
+                        <div style="display: flex; gap: 12px;">
+                            <img ng-src="{{article.image}}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 4px;">
+                            <md-card-content style="flex: 1; padding: 12px 12px 12px 0;">
+                                <md-chip ng-style="{backgroundColor: article.categoryColor}">
+                                    {{article.category}}
+                                </md-chip>
+                                <h4 style="margin: 8px 0 4px 0; color: #1e3a8a;">{{article.title}}</h4>
+                                <p style="margin: 0 0 4px 0; color: #666; font-size: 13px;">{{article.description}}</p>
+                                <p style="margin: 0; color: #999; font-size: 11px;">{{article.date | date:'MMM d, y'}}</p>
+                            </md-card-content>
+                        </div>
+                    </md-card>
+                </div>
+
+                <div ng-if="(category === 'All News' ? newsList : (newsList | filter:{category:category})).length === 0" style="padding: 40px 20px; text-align: center; color: #999;">
+                    <p>No news found in this category.</p>
+                </div>
+            </div>
+        </md-tab>
+    </md-tabs>
+</div>

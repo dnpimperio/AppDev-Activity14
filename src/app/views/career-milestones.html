@@ -1,0 +1,56 @@
+<div class="career-milestones-page">
+    <!-- Header -->
+    <div class="page-header">
+        <button class="back-btn" md-button ng-click="goBack()">← Back</button>
+        <h1>Career Milestones</h1>
+    </div>
+
+    <!-- Profile Summary -->
+    <md-card class="profile-summary">
+        <md-card-content>
+            <div class="summary-info">
+                <img ng-src="{{profile.avatar}}" alt="{{profile.fullName}}" class="summary-avatar">
+                <div class="summary-text">
+                    <h3>{{profile.fullName}}</h3>
+                    <p>{{profile.degree}}</p>
+                </div>
+            </div>
+        </md-card-content>
+    </md-card>
+
+    <!-- Career Milestones Section -->
+    <md-card class="content-card">
+        <div class="card-header-with-action">
+            <md-card-title>📋 My Career Milestones</md-card-title>
+            <p class="subtitle">Track your professional journey</p>
+            <button md-button class="add-btn">+ ADD</button>
+        </div>
+        <md-card-content>
+            <div class="milestones-list">
+                <md-card class="milestone-card" ng-repeat="milestone in careerMilestones">
+                    <md-card-content>
+                        <div class="milestone-header">
+                            <div class="milestone-info">
+                                <h4>{{milestone.title}}</h4>
+                                <p class="company">📍 {{milestone.company}}</p>
+                                <p class="dates">📅 {{milestone.dates}}</p>
+                            </div>
+                            <div class="milestone-actions">
+                                <button md-button class="icon-btn" ng-click="editMilestone(milestone)">✏️</button>
+                                <button md-button class="icon-btn danger" ng-click="deleteMilestone(milestone)">🗑️</button>
+                            </div>
+                        </div>
+                        <p class="milestone-description">{{milestone.description}}</p>
+                    </md-card-content>
+                </md-card>
+            </div>
+        </md-card-content>
+    </md-card>
+
+    <!-- Info Message -->
+    <div class="info-message">
+        <span class="info-icon">ℹ️</span>
+        <p>Your milestones help strengthen your alumni profile and improve networking opportunities.</p>
+    </div>
+</div>
+

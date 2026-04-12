@@ -1,0 +1,66 @@
+<div class="academic-records-page">
+    <!-- Header -->
+    <div class="page-header">
+        <button class="back-btn" md-button ng-click="goBack()">← Back</button>
+        <h1>Academic Records</h1>
+        <button class="edit-btn" md-button>✏️ EDIT</button>
+    </div>
+
+    <!-- Profile Summary -->
+    <md-card class="profile-summary">
+        <md-card-content>
+            <div class="summary-info">
+                <img ng-src="{{profile.avatar}}" alt="{{profile.fullName}}" class="summary-avatar">
+                <div class="summary-text">
+                    <h3>{{profile.fullName}}</h3>
+                    <p>{{profile.degree}} • {{profile.studentId}}</p>
+                </div>
+            </div>
+        </md-card-content>
+    </md-card>
+
+    <!-- Saved Academic Information -->
+    <md-card class="content-card">
+        <md-card-title>📋 Saved Academic Information</md-card-title>
+        <md-card-subtitle>Auto-synced from university records</md-card-subtitle>
+        <md-card-content>
+            <div class="info-field">
+                <label># Student ID</label>
+                <div class="field-value read-only">{{academicRecords.studentId}}</div>
+            </div>
+            <div class="info-field">
+                <label>🎓 Degree Program</label>
+                <div class="field-value read-only">{{academicRecords.degree}}</div>
+            </div>
+        </md-card-content>
+    </md-card>
+
+    <!-- Honors & Awards -->
+    <md-card class="content-card">
+        <md-card-title>🏆 Honors & Awards</md-card-title>
+        <md-card-content>
+            <div class="honors-list">
+                <div class="honor-item" ng-repeat="honor in academicRecords.honors">
+                    <span class="honor-icon">{{honor.icon}}</span>
+                    <div class="honor-info">
+                        <h4>{{honor.title}}</h4>
+                        <p>{{honor.description}}</p>
+                    </div>
+                </div>
+            </div>
+        </md-card-content>
+    </md-card>
+
+    <!-- Info Message -->
+    <div class="info-message">
+        <span class="info-icon">ℹ️</span>
+        <p>This information will be automatically used when applying for alumni services.</p>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions-section">
+        <button md-button class="action-button primary">Use This Information for Applications</button>
+        <button md-button class="action-button secondary">Request a Record Update</button>
+    </div>
+</div>
+

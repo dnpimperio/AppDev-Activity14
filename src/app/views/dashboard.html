@@ -1,0 +1,96 @@
+<div class="main-container">
+    <div class="page-container">
+        <!-- Header -->
+        <div class="web-header">
+            <div class="header-left">
+                <button class="menu-btn" ng-click="toggleSidebar()" md-button>☰</button>
+                <div class="header-brand">
+                    <img src="assets/images/university-seal.png" alt="Logo" class="header-logo">
+                    <span class="header-title">Alumni Hub</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="notification-btn" ng-click="toggleNotifications()" md-button>
+                    🔔
+                    <span class="badge" ng-if="getUnreadCount() > 0">{{getUnreadCount()}}</span>
+                </button>
+                <button class="user-btn" md-button>{{currentUser.initials}}</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="web-content">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <md-card class="welcome-card">
+                    <md-card-content>
+                        <h1>Welcome back, {{currentUser.firstName}}! 👋</h1>
+                        <p>Here's what's happening with your alumni account</p>
+
+                        <!-- Profile Strength -->
+                        <div class="profile-strength">
+                            <div class="strength-header">
+                                <h3>🎓 Complete Your Profile</h3>
+                                <span class="strength-percent">{{profileStrength}}%</span>
+                            </div>
+                            <p>Add your career milestones and connect with alumni</p>
+                            <div class="strength-bar">
+                                <div class="strength-progress" ng-style="{'width': profileStrength + '%'}"></div>
+                            </div>
+                            <button md-button class="complete-btn">Complete Profile</button>
+                        </div>
+                    </md-card-content>
+                </md-card>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="actions-grid">
+                    <md-button class="action-card" ng-repeat="action in quickActions" ng-click="navigate(action.link)">
+                        <div class="action-icon">{{action.icon}}</div>
+                        <h3>{{action.title}}</h3>
+                        <p>{{action.description}}</p>
+                        <span class="action-count" ng-if="action.count > 0">{{action.count}}</span>
+                    </md-button>
+                </div>
+            </section>
+
+            <!-- Upcoming Events -->
+            <section class="upcoming-section">
+                <div class="section-header">
+                    <h2>📅 Upcoming Events</h2>
+                    <a href="#!/events" class="view-all">View all →</a>
+                </div>
+                <div class="events-list">
+                    <md-card class="event-item" ng-repeat="event in upcomingEvents | limitTo:3">
+                        <md-card-content>
+                            <div class="event-date">{{event.date | date:'MMM d'}}</div>
+                            <h3>{{event.title}}</h3>
+                            <p class="event-meta">🕐 {{event.time}} • 📍 {{event.location}}</p>
+                        </md-card-content>
+                    </md-card>
+                </div>
+            </section>
+
+            <!-- Recent News -->
+            <section class="news-section">
+                <div class="section-header">
+                    <h2>📰 Recent News</h2>
+                    <a href="#!/news" class="view-all">View all →</a>
+                </div>
+                <div class="news-list">
+                    <md-card class="news-item" ng-repeat="article in recentNews | limitTo:3">
+                        <md-card-content>
+                            <span class="news-category">{{article.category}}</span>
+                            <h3>{{article.title}}</h3>
+                            <p>{{article.excerpt}}</p>
+                            <span class="news-date">{{article.date | date:'MMM d, y'}}</span>
+                        </md-card-content>
+                    </md-card>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+

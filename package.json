@@ -1,0 +1,21 @@
+{
+  "name": "alumni-hub",
+  "version": "1.0.0",
+  "description": "Alumni Hub Web Application built with AngularJS",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 8000 -c-1",
+    "serve": "python -m http.server 8000"
+  },
+  "dependencies": {
+    "angular": "^1.8.2",
+    "angular-route": "^1.8.2",
+    "angular-material": "^1.2.5",
+    "angular-animate": "^1.8.2",
+    "angular-aria": "^1.8.2",
+    "angular-messages": "^1.8.2"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
