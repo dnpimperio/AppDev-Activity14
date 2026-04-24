@@ -1,7 +1,5 @@
 // Chat Controller
-alumniApp.controller('ChatController', ['$scope', 'DataService',
-function($scope, DataService) {
-    
+alumniApp.controller('ChatController', ['$scope', 'DataService', function($scope, DataService) {
     $scope.chatThreads = DataService.getChatThreads();
     $scope.selectedThread = null;
     $scope.messageText = '';

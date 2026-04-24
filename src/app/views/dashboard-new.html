@@ -2,7 +2,7 @@
     <!-- Header -->
     <div class="web-header">
         <div class="header-left">
-            <button class="menu-btn" ng-click="toggleSidebar()" md-button>
+            <button class="menu-btn btn btn-link" ng-click="toggleSidebar()">
                 ☰
             </button>
             <div class="header-brand">
@@ -11,11 +11,11 @@
             </div>
         </div>
         <div class="header-right">
-            <button class="notification-btn" ng-click="toggleNotifications()" md-button>
+            <button class="notification-btn btn btn-link" ng-click="toggleNotifications()">
                 🔔
-                <span class="badge" ng-if="getUnreadCount() > 0">{{getUnreadCount()}}</span>
+                <span class="badge bg-danger" ng-if="getUnreadCount() > 0">{{getUnreadCount()}}</span>
             </button>
-            <button class="user-btn" md-button>
+            <button class="user-btn btn btn-link">
                 {{currentUser.initials}}
             </button>
         </div>
@@ -25,8 +25,8 @@
     <div class="web-content">
         <!-- Welcome Section -->
         <section class="welcome-section">
-            <md-card class="welcome-card">
-                <md-card-content>
+            <div class="card welcome-card">
+                <div class="card-body">
                     <h1>Welcome back, {{currentUser.firstName}}! 👋</h1>
                     <p>Here's what's happening with your alumni account</p>
 
@@ -40,24 +40,24 @@
                         <div class="strength-bar">
                             <div class="strength-progress" ng-style="{'width': profileStrength + '%'}"></div>
                         </div>
-                        <button md-button class="complete-btn">Complete Profile</button>
+                        <button class="btn btn-primary complete-btn">Complete Profile</button>
                     </div>
-                </md-card-content>
-            </md-card>
+                </div>
+            </div>
         </section>
 
         <!-- Quick Actions -->
         <section class="quick-actions">
             <h2>Quick Actions</h2>
             <div class="actions-grid">
-                <md-card class="action-card" ng-repeat="action in quickActions" ng-click="navigate(action.link)">
-                    <md-card-content>
+                <div class="card action-card" ng-repeat="action in quickActions" ng-click="navigate(action.link)">
+                    <div class="card-body">
                         <div class="action-icon">{{action.icon}}</div>
                         <h3>{{action.title}}</h3>
                         <p>{{action.description}}</p>
                         <span class="action-count" ng-if="action.count > 0">{{action.count}}</span>
-                    </md-card-content>
-                </md-card>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -68,13 +68,13 @@
                 <a href="#!/events" class="view-all">View all →</a>
             </div>
             <div class="events-list">
-                <md-card class="event-item" ng-repeat="event in upcomingEvents | limitTo:3">
-                    <md-card-content>
+                <div class="card event-item" ng-repeat="event in upcomingEvents | limitTo:3">
+                    <div class="card-body">
                         <div class="event-date">{{event.date | date:'MMM d'}}</div>
                         <h3>{{event.title}}</h3>
                         <p class="event-meta">🕐 {{event.time}} • 📍 {{event.location}}</p>
-                    </md-card-content>
-                </md-card>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -85,32 +85,36 @@
                 <a href="#!/news" class="view-all">View all →</a>
             </div>
             <div class="news-list">
-                <md-card class="news-item" ng-repeat="article in recentNews | limitTo:3">
-                    <md-card-content>
+                <div class="card news-item" ng-repeat="article in recentNews | limitTo:3">
+                    <div class="card-body">
                         <span class="news-category">{{article.category}}</span>
                         <h3>{{article.title}}</h3>
                         <p>{{article.excerpt}}</p>
                         <span class="news-date">{{article.date | date:'MMM d, y'}}</span>
-                    </md-card-content>
-                </md-card>
+                    </div>
+                </div>
             </div>
         </section>
     </div>
 
     <!-- Notifications Modal -->
-    <div class="notifications-modal" ng-if="notificationsOpen">
-        <div class="modal-header">
-            <h2>Notifications</h2>
-            <button class="close-btn" ng-click="closeNotifications()">✕</button>
-        </div>
-        <div class="modal-content">
-            <div class="notification-list">
-                <div class="notification-item" ng-repeat="notif in notifications" ng-class="{'unread': !notif.read}">
-                    <div class="notification-icon">{{notif.icon}}</div>
-                    <div class="notification-body">
-                        <h4>{{notif.title}}</h4>
-                        <p>{{notif.message}}</p>
-                        <span class="time">{{getTimeAgo(notif.date)}}</span>
+    <div class="modal d-block" ng-if="notificationsOpen" ng-click="closeNotifications()">
+        <div class="modal-dialog modal-dialog-scrollable" ng-click="$event.stopPropagation()">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">Notifications</h2>
+                    <button class="btn-close" ng-click="closeNotifications()"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="notification-list">
+                        <div class="notification-item" ng-repeat="notif in notifications" ng-class="{'bg-light': !notif.read}">
+                            <div class="notification-icon">{{notif.icon}}</div>
+                            <div class="notification-body">
+                                <h4 class="mb-1">{{notif.title}}</h4>
+                                <p class="mb-1 small">{{notif.message}}</p>
+                                <span class="time text-muted small">{{getTimeAgo(notif.date)}}</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

@@ -1,6 +1,5 @@
 // News Controller
-alumniApp.controller('NewsController', ['$scope', 'DataService', '$location',
-function($scope, DataService, $location) {
+alumniApp.controller('NewsController', ['$scope', 'DataService', '$location', function($scope, DataService, $location) {
     var allNews = DataService.getNews();
     $scope.allNews = allNews;
     

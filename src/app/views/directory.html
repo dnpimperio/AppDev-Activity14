@@ -2,39 +2,43 @@
     <h1>Alumni Directory</h1>
     
     <!-- Search and Filter -->
-    <div class="directory-search">
+    <div class="directory-search mb-4">
         <input type="text" 
                ng-model="searchText" 
                placeholder="Search by name or company..."
-               class="search-input">
+               class="form-control search-input">
     </div>
     
     <!-- Alumni Grid -->
-    <div class="alumni-grid">
-        <div class="alumni-card" ng-repeat="alumni in getFilteredAlumni()">
-            <div class="alumni-header">
-                <img ng-src="{{alumni.avatar}}" alt="{{alumni.name}}" class="alumni-avatar">
-                <div class="alumni-name-info">
-                    <h2>{{alumni.name}}</h2>
-                    <p class="graduation-year">Class of {{alumni.graduationYear}}</p>
+    <div class="row g-3">
+        <div class="col-md-6 col-lg-4" ng-repeat="alumni in getFilteredAlumni()">
+            <div class="card alumni-card">
+                <div class="card-body">
+                    <div class="alumni-header mb-3">
+                        <img ng-src="{{alumni.avatar}}" alt="{{alumni.name}}" class="alumni-avatar rounded-circle">
+                        <div class="alumni-name-info">
+                            <h2 class="h5">{{alumni.name}}</h2>
+                            <p class="graduation-year text-muted small">Class of {{alumni.graduationYear}}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="alumni-details mb-3 small">
+                        <p><strong>Degree:</strong> {{alumni.degree}}</p>
+                        <p><strong>Company:</strong> {{alumni.company}}</p>
+                        <p><strong>Position:</strong> {{alumni.position}}</p>
+                        <p><strong>Location:</strong> {{alumni.location}}</p>
+                    </div>
+                    
+                    <div class="alumni-actions d-grid gap-2">
+                        <button class="btn btn-primary" ng-click="viewProfile(alumni)">View Profile</button>
+                        <button class="btn btn-outline-secondary" ng-click="contactAlumni(alumni)">Contact</button>
+                    </div>
                 </div>
-            </div>
-            
-            <div class="alumni-details">
-                <p><strong>Degree:</strong> {{alumni.degree}}</p>
-                <p><strong>Company:</strong> {{alumni.company}}</p>
-                <p><strong>Position:</strong> {{alumni.position}}</p>
-                <p><strong>Location:</strong> {{alumni.location}}</p>
-            </div>
-            
-            <div class="alumni-actions">
-                <button class="btn btn-primary" ng-click="viewProfile(alumni)">View Profile</button>
-                <button class="btn btn-secondary" ng-click="contactAlumni(alumni)">Contact</button>
             </div>
         </div>
     </div>
     
-    <div ng-if="getFilteredAlumni().length === 0" class="empty-state">
+    <div ng-if="getFilteredAlumni().length === 0" class="alert alert-info text-center">
         <p>No alumni found matching your search</p>
     </div>
 </div>

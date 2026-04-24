@@ -1,216 +1,188 @@
-<div class="events-page">
-    <!-- Header Bar -->
-    <div class="events-header-bar">
-        <button class="back-btn" ng-click="goBack()">‹</button>
-        <h1>Networking & Events</h1>
-    </div>
+<div style="padding: 30px 20px; background: #f8f9fa; min-height: calc(100vh - 60px);">
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <!-- Page Title -->
+        <h1 style="font-size: 36px; font-weight: bold; color: #1e3a8a; margin-bottom: 30px;">Networking & Events</h1>
 
-    <!-- Search Bar -->
-    <div class="search-section">
-        <div class="search-container">
-            <span class="search-icon">🔍</span>
+        <!-- Search Bar -->
+        <div style="margin-bottom: 30px;">
             <input type="text" 
                    ng-model="searchQuery" 
-                   class="search-input"
-                   placeholder="{{activeTab === 'directory' ? 'Search alumni, course, batch, or location...' : 'Search events...'}}"
-                   ng-keyup="searchEvents()">
+                   class="form-control"
+                   placeholder="Search events..."
+                   ng-keyup="searchEvents()"
+                   style="padding: 12px 15px; font-size: 16px; border: 2px solid #d1d5db; border-radius: 8px;">
         </div>
-    </div>
 
-    <!-- Tab Navigation -->
-    <div class="tabs-container">
-        <button class="tab-btn" 
-                ng-click="selectTab('upcoming')"
-                ng-class="{'active': activeTab === 'upcoming'}">
-            Upcoming
-        </button>
-        <button class="tab-btn" 
-                ng-click="selectTab('past')"
-                ng-class="{'active': activeTab === 'past'}">
-            Past
-        </button>
-        <button class="tab-btn" 
-                ng-click="selectTab('teaching')"
-                ng-class="{'active': activeTab === 'teaching'}">
-            Teaching
-        </button>
-        <button class="tab-btn" 
-                ng-click="selectTab('seminars')"
-                ng-class="{'active': activeTab === 'seminars'}">
-            Seminars
-        </button>
-        <button class="tab-btn" 
-                ng-click="selectTab('directory')"
-                ng-class="{'active': activeTab === 'directory'}">
-            Directory
-        </button>
-    </div>
+        <!-- Tab Navigation -->
+        <div style="display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap;">
+            <button class="btn" 
+                    ng-click="selectTab('upcoming')"
+                    ng-class="activeTab === 'upcoming' ? 'btn-primary' : 'btn-outline-primary'"
+                    style="padding: 10px 20px; font-weight: 600; border-radius: 6px;">
+                ↑ Upcoming
+            </button>
+            <button class="btn" 
+                    ng-click="selectTab('past')"
+                    ng-class="activeTab === 'past' ? 'btn-primary' : 'btn-outline-primary'"
+                    style="padding: 10px 20px; font-weight: 600; border-radius: 6px;">
+                ↓ Past
+            </button>
+            <button class="btn" 
+                    ng-click="selectTab('teaching')"
+                    ng-class="activeTab === 'teaching' ? 'btn-primary' : 'btn-outline-primary'"
+                    style="padding: 10px 20px; font-weight: 600; border-radius: 6px;">
+                📚 Teaching
+            </button>
+            <button class="btn" 
+                    ng-click="selectTab('seminars')"
+                    ng-class="activeTab === 'seminars' ? 'btn-primary' : 'btn-outline-primary'"
+                    style="padding: 10px 20px; font-weight: 600; border-radius: 6px;">
+                📖 Seminars
+            </button>
+            <button class="btn" 
+                    ng-click="selectTab('directory')"
+                    ng-class="activeTab === 'directory' ? 'btn-primary' : 'btn-outline-primary'"
+                    style="padding: 10px 20px; font-weight: 600; border-radius: 6px;">
+                👥 Directory
+            </button>
+        </div>
 
-    <!-- Upcoming Tab -->
-    <div ng-if="activeTab === 'upcoming'" class="tab-content">
-        <!-- Featured Event -->
-        <div ng-if="getFeaturedEvent()" class="featured-event-container">
-            <md-card class="featured-event">
-                <img ng-src="{{getFeaturedEvent().image}}" class="featured-image">
-                <div class="featured-overlay">
-                    <div class="featured-badges">
-                        <span class="featured-badge">⭐ FEATURED</span>
-                        <span class="going-badge">👥 {{getFeaturedEvent().going}} going</span>
+        <!-- Upcoming Tab -->
+        <div ng-if="activeTab === 'upcoming'">
+            <!-- Featured Event -->
+            <div ng-if="getFeaturedEvent()" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 30px;">
+                <img ng-src="{{getFeaturedEvent().image}}" style="width: 100%; height: 300px; object-fit: cover;">
+                <div style="padding: 25px;">
+                    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                        <span class="badge bg-warning text-dark" style="font-size: 13px; padding: 6px 12px;">⭐ FEATURED</span>
+                        <span class="badge bg-info" style="font-size: 13px; padding: 6px 12px;">👥 {{getFeaturedEvent().going}} going</span>
                     </div>
+                    <h2 style="font-size: 28px; font-weight: bold; color: #1e3a8a; margin-bottom: 15px;">{{getFeaturedEvent().title}}</h2>
+                    <p style="color: #6b7280; margin-bottom: 15px; font-size: 16px;">
+                        📅 {{getFeaturedEvent().date | date:'MMMM d, y'}} 📍 {{getFeaturedEvent().location}}
+                    </p>
+                    <p style="color: #374151; margin-bottom: 20px; line-height: 1.6;">{{getFeaturedEvent().description}}</p>
+                    <button class="btn btn-primary" style="padding: 12px 24px; font-weight: 600; border-radius: 6px;">View Details ›</button>
                 </div>
-                <md-card-content class="featured-content">
-                    <h2 class="featured-title">{{getFeaturedEvent().title}}</h2>
-                    <div class="featured-meta">
-                        <p class="meta-item">📅 {{getFeaturedEvent().date | date:'MMMM d, y'}} 📍 {{getFeaturedEvent().location}}</p>
-                    </div>
-                    <p class="featured-description">{{getFeaturedEvent().description}}</p>
-                    <button md-button class="view-details-btn">View Details ›</button>
-                </md-card-content>
-            </md-card>
-        </div>
+            </div>
 
-        <!-- More Upcoming Events -->
-        <div class="more-section" ng-if="getFilteredEvents().length > 1">
-            <h3>More Upcoming</h3>
-        </div>
-        
-        <div class="events-list">
-            <md-card class="event-list-item" ng-repeat="event in getFilteredEvents()" ng-if="!event.featured">
-                <img ng-src="{{event.image}}" class="event-thumbnail">
-                <div class="event-list-badges">
-                    <span class="location-badge" ng-if="event.location === 'Onsite'">📍 Onsite</span>
-                    <span class="location-badge" ng-if="event.location !== 'Onsite'">📍 {{event.location}}</span>
-                    <span class="attendee-badge">👥 {{event.going}}</span>
-                </div>
-                <md-card-content>
-                    <h3 class="event-list-title">{{event.title}}</h3>
-                    <div class="event-list-meta">
-                        <p>📅 {{event.date | date:'MMMM d, y'}} 🕐 {{event.time}}</p>
-                        <p>📍 {{event.location}}</p>
-                    </div>
-                    <p class="event-list-description">{{event.description}}</p>
-                    <button md-button class="view-details-btn">View Details ›</button>
-                </md-card-content>
-            </md-card>
-        </div>
-    </div>
-
-    <!-- Past Tab -->
-    <div ng-if="activeTab === 'past'" class="tab-content">
-        <div class="section-header">
-            <h2>🕐 Past Events</h2>
-            <span class="event-count">{{getFilteredEvents().length}} events</span>
-        </div>
-        
-        <div class="events-list">
-            <md-card class="event-list-item" ng-repeat="event in getFilteredEvents()">
-                <img ng-src="{{event.image}}" class="event-thumbnail">
-                <div class="event-list-badges">
-                    <span class="present-badge">✓ Present</span>
-                    <span class="location-badge">📍 {{event.location}}</span>
-                    <span class="attendee-badge">👥 {{event.attended_count}}</span>
-                </div>
-                <md-card-content>
-                    <h3 class="event-list-title">{{event.title}}</h3>
-                    <div class="event-list-meta">
-                        <p>📅 {{event.date | date:'MMMM d, y'}} 🕐 {{event.time}}</p>
-                        <p>📍 {{event.location}}</p>
-                    </div>
-                    <p class="event-list-description">{{event.description}}</p>
-                    <div class="attended-callout" ng-if="event.attended">
-                        <span>✓ You attended this event.</span>
-                    </div>
-                    <button md-button class="view-details-btn">View Details ›</button>
-                </md-card-content>
-            </md-card>
-        </div>
-    </div>
-
-    <!-- Teaching Tab -->
-    <div ng-if="activeTab === 'teaching'" class="tab-content">
-        <div class="events-list">
-            <!-- Mentor Card -->
-            <md-card class="mentor-card" ng-repeat="event in getFilteredEvents()" ng-if="event.isMentorCard">
-                <md-card-content>
-                    <div class="mentor-content">
-                        <span class="mentor-icon">{{event.icon}}</span>
-                        <div class="mentor-text">
-                            <h3>{{event.title}}</h3>
-                            <p>{{event.description}}</p>
-                        </div>
-                        <span class="mentor-arrow">›</span>
-                    </div>
-                </md-card-content>
-            </md-card>
+            <!-- More Upcoming Events -->
+            <h3 style="font-size: 20px; font-weight: bold; color: #1e3a8a; margin-bottom: 20px; margin-top: 30px;">More Upcoming Events</h3>
             
-            <!-- Teaching Events -->
-            <md-card class="event-list-item" ng-repeat="event in getFilteredEvents()" ng-if="!event.isMentorCard">
-                <img ng-src="{{event.image}}" class="event-thumbnail">
-                <div class="event-list-badges">
-                    <span class="location-badge">📍 {{event.location}}</span>
-                    <span class="attendee-badge">👥 {{event.going}}</span>
+            <div style="display: grid; gap: 20px;">
+                <div class="card" ng-repeat="event in getFilteredEvents()" ng-if="!event.featured" style="border: 1px solid #d1d5db; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                    <div style="display: grid; grid-template-columns: 150px 1fr; gap: 0;">
+                        <img ng-src="{{event.image}}" style="width: 100%; height: 150px; object-fit: cover;">
+                        <div style="padding: 20px;">
+                            <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+                                <span class="badge bg-secondary" style="font-size: 12px; padding: 4px 8px;">📍 {{event.location}}</span>
+                                <span class="badge bg-info" style="font-size: 12px; padding: 4px 8px;">👥 {{event.going}}</span>
+                            </div>
+                            <h4 style="font-size: 18px; font-weight: bold; color: #1e3a8a; margin-bottom: 10px;">{{event.title}}</h4>
+                            <p style="color: #6b7280; font-size: 14px; margin-bottom: 10px;">
+                                📅 {{event.date | date:'MMMM d, y'}} | 🕐 {{event.time}}
+                            </p>
+                            <p style="color: #374151; font-size: 14px; margin-bottom: 15px; line-height: 1.5;">{{event.description | limitTo:100}}...</p>
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 14px; border-radius: 6px;">View Details ›</button>
+                        </div>
+                    </div>
                 </div>
-                <md-card-content>
-                    <h3 class="event-list-title">{{event.title}}</h3>
-                    <div class="event-list-meta">
-                        <p>📅 {{event.date | date:'MMMM d, y'}} 🕐 {{event.time}}</p>
-                        <p>📍 {{event.location}}</p>
-                    </div>
-                    <p class="event-list-description">{{event.description}}</p>
-                    <button md-button class="view-details-btn" ng-class="{'orange': event.buttonColor === 'orange'}">View Details ›</button>
-                </md-card-content>
-            </md-card>
+            </div>
         </div>
-    </div>
 
-    <!-- Seminars Tab -->
-    <div ng-if="activeTab === 'seminars'" class="tab-content">
-        <div class="events-list">
-            <md-card class="event-list-item" ng-repeat="event in getFilteredEvents()">
-                <img ng-src="{{event.image}}" class="event-thumbnail">
-                <div class="event-list-badges">
-                    <span class="location-badge">📍 {{event.location}}</span>
-                    <span class="attendee-badge">👥 {{event.going}}</span>
+        <!-- Past Tab -->
+        <div ng-if="activeTab === 'past'">
+            <h3 style="font-size: 20px; font-weight: bold; color: #1e3a8a; margin-bottom: 20px;">🕐 Past Events ({{getFilteredEvents().length}})</h3>
+            
+            <div style="display: grid; gap: 20px;">
+                <div class="card" ng-repeat="event in getFilteredEvents()" style="border: 1px solid #d1d5db; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                    <div style="display: grid; grid-template-columns: 150px 1fr; gap: 0;">
+                        <img ng-src="{{event.image}}" style="width: 100%; height: 150px; object-fit: cover;">
+                        <div style="padding: 20px;">
+                            <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+                                <span class="badge bg-success" style="font-size: 12px; padding: 4px 8px;">✓ Past</span>
+                                <span class="badge bg-secondary" style="font-size: 12px; padding: 4px 8px;">📍 {{event.location}}</span>
+                            </div>
+                            <h4 style="font-size: 18px; font-weight: bold; color: #1e3a8a; margin-bottom: 10px;">{{event.title}}</h4>
+                            <p style="color: #6b7280; font-size: 14px; margin-bottom: 10px;">
+                                📅 {{event.date | date:'MMMM d, y'}} | 🕐 {{event.time}}
+                            </p>
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 14px; border-radius: 6px;">View Details ›</button>
+                        </div>
+                    </div>
                 </div>
-                <md-card-content>
-                    <h3 class="event-list-title">{{event.title}}</h3>
-                    <div class="event-list-meta">
-                        <p>📅 {{event.date | date:'MMMM d, y'}} 🕐 {{event.time}}</p>
-                        <p>📍 {{event.location}}</p>
+            </div>
+        </div>
+
+        <!-- Teaching Tab -->
+        <div ng-if="activeTab === 'teaching'">
+            <h3 style="font-size: 20px; font-weight: bold; color: #1e3a8a; margin-bottom: 20px;">📚 Teaching & Mentoring</h3>
+            
+            <div style="display: grid; gap: 20px;">
+                <div class="card" ng-repeat="event in getFilteredEvents()" style="border: 1px solid #d1d5db; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                    <div style="display: grid; grid-template-columns: 150px 1fr; gap: 0;">
+                        <img ng-src="{{event.image}}" style="width: 100%; height: 150px; object-fit: cover;">
+                        <div style="padding: 20px;">
+                            <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+                                <span class="badge bg-secondary" style="font-size: 12px; padding: 4px 8px;">📍 {{event.location}}</span>
+                                <span class="badge bg-info" style="font-size: 12px; padding: 4px 8px;">👥 {{event.going}}</span>
+                            </div>
+                            <h4 style="font-size: 18px; font-weight: bold; color: #1e3a8a; margin-bottom: 10px;">{{event.title}}</h4>
+                            <p style="color: #6b7280; font-size: 14px; margin-bottom: 10px;">
+                                📅 {{event.date | date:'MMMM d, y'}} | 🕐 {{event.time}}
+                            </p>
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 14px; border-radius: 6px;">View Details ›</button>
+                        </div>
                     </div>
-                    <p class="event-list-description">{{event.description}}</p>
-                    <button md-button class="view-details-btn">View Details ›</button>
-                </md-card-content>
-            </md-card>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seminars Tab -->
+        <div ng-if="activeTab === 'seminars'">
+            <h3 style="font-size: 20px; font-weight: bold; color: #1e3a8a; margin-bottom: 20px;">📖 Seminars & Workshops</h3>
+            
+            <div style="display: grid; gap: 20px;">
+                <div class="card" ng-repeat="event in getFilteredEvents()" style="border: 1px solid #d1d5db; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                    <div style="display: grid; grid-template-columns: 150px 1fr; gap: 0;">
+                        <img ng-src="{{event.image}}" style="width: 100%; height: 150px; object-fit: cover;">
+                        <div style="padding: 20px;">
+                            <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+                                <span class="badge bg-secondary" style="font-size: 12px; padding: 4px 8px;">📍 {{event.location}}</span>
+                                <span class="badge bg-info" style="font-size: 12px; padding: 4px 8px;">👥 {{event.going}}</span>
+                            </div>
+                            <h4 style="font-size: 18px; font-weight: bold; color: #1e3a8a; margin-bottom: 10px;">{{event.title}}</h4>
+                            <p style="color: #6b7280; font-size: 14px; margin-bottom: 10px;">
+                                📅 {{event.date | date:'MMMM d, y'}} | 🕐 {{event.time}}
+                            </p>
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 14px; border-radius: 6px;">View Details ›</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Directory Tab -->
+        <div ng-if="activeTab === 'directory'">
+            <h3 style="font-size: 20px; font-weight: bold; color: #1e3a8a; margin-bottom: 20px;">👥 Alumni Directory ({{getAlumniCount()}} members)</h3>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+                <div class="card" ng-repeat="person in alumni" style="border: 1px solid #d1d5db; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.05); text-align: center;">
+                    <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #1e3a8a 0%, #2d5a99 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 48px; font-weight: bold;">
+                        {{person.avatar}}
+                    </div>
+                    <div style="padding: 20px;">
+                        <h5 style="font-size: 16px; font-weight: bold; color: #1e3a8a; margin-bottom: 5px;">{{person.name}}</h5>
+                        <p style="color: #6b7280; font-size: 12px; margin-bottom: 8px;">📚 {{person.degree}}</p>
+                        <p style="color: #374151; font-size: 13px; font-weight: 500; margin-bottom: 3px;">{{person.position}}</p>
+                        <p style="color: #6b7280; font-size: 12px; margin-bottom: 3px;">{{person.company}}</p>
+                        <p style="color: #6b7280; font-size: 12px; margin-bottom: 15px;">📍 {{person.location}}</p>
+                        <span class="badge bg-light text-dark" style="font-size: 11px; padding: 4px 8px; margin-bottom: 12px; display: inline-block;">Class of {{person.batch}}</span>
+                        <br>
+                        <button class="btn btn-primary btn-sm" style="padding: 6px 12px; font-size: 12px; border-radius: 6px;">Connect</button>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-
-    <!-- Directory Tab -->
-    <div ng-if="activeTab === 'directory'" class="tab-content">
-        <div class="section-header">
-            <h2>👥 Alumni Directory</h2>
-            <span class="event-count">{{getAlumniCount()}} alumni</span>
-        </div>
-        
-        <div class="alumni-list">
-            <md-card class="alumni-card" ng-repeat="alumni in directoryAlumni | filter:searchQuery">
-                <md-card-content>
-                    <div class="alumni-header">
-                        <div class="alumni-avatar">{{alumni.avatar}}</div>
-                        <span class="batch-badge">Batch {{alumni.batch}}</span>
-                    </div>
-                    <h3 class="alumni-name">{{alumni.name}}</h3>
-                    <p class="alumni-degree">🎓 {{alumni.degree}}</p>
-                    <p class="alumni-position">🏢 {{alumni.position}}, {{alumni.company}}</p>
-                    <p class="alumni-location">📍 {{alumni.location}}</p>
-                    <div class="alumni-actions">
-                        <button md-button class="connect-btn" ng-click="connectWithAlumni(alumni)" ng-class="{'connected': alumni.connected}">
-                            💬 {{alumni.connected ? 'Connected' : 'Connect'}}
-                        </button>
-                    </div>
-                </md-card-content>
-            </md-card>
-        </div>
-    </div>
-
 </div>

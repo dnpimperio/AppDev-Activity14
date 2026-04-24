@@ -1,35 +1,37 @@
 <!DOCTYPE html>
-<html ng-app="alumniApp">
+<html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alumni Hub - Connect with Fellow Graduates</title>
     
-    <!-- Angular Material CSS -->
-    <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/angular_material/1.2.5/angular-material.min.css">
+    <!-- Bootstrap 5 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     
-    <!-- Custom Styles -->
+    <!-- Custom Styles for Bootstrap -->
+    <link rel="stylesheet" href="assets/css/bootstrap-custom.css">
+    <!-- Main App Styles -->
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-    <div class="app-container">
-        <!-- Main Content -->
-        <main ng-view class="main-content"></main>
+<body style="margin:0; padding:0;">
+    <div class="web-header">
+        <div class="header-left">
+            <button class="menu-btn btn btn-link" onclick="document.body.classList.toggle('sidebar-open')">☰</button>
+            <div class="header-brand">
+                <img src="assets/images/university-seal.png" alt="Logo" class="header-logo">
+                <span class="header-title">Alumni Hub</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="notification-btn btn btn-link" onclick="window.location.hash='#!/notifications'">🔔<span class="badge">3</span></button>
+            <button class="user-btn btn btn-link">JA</button>
+        </div>
     </div>
-    
-    <!-- Angular Dependencies -->
-    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-animate.min.js"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-aria.min.js"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-messages.min.js"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/angular_material/1.2.5/angular-material.min.js"></script>
-    
-    <!-- App Scripts -->
-    <script src="app/app.js"></script>
-    
-    <!-- Services -->
-    <script src="app/services/AuthService.js"></script>
+    <div class="page-container">
+        <div id="app" class="app-container" style="min-height: 100vh;">
+            <!-- Main Content with ng-view for routing -->
+            <main ng-view style="min-height: 100vh;"></main>
+        </div>
     <script src="app/services/DataService.js"></script>
     
     <!-- Controllers -->
@@ -46,5 +48,29 @@
     <script src="app/controllers/EventDetailsController.js"></script>
     <script src="app/controllers/DirectoryController.js"></script>
     <script src="app/controllers/ChatController.js"></script>
+    
+    <!-- Bootstrap Angular manually -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM ready, bootstrapping Angular...');
+            try {
+                var injector = angular.bootstrap(document.body, ['alumniApp']);
+                console.log('✓ Angular bootstrapped successfully');
+                console.log('Injector:', injector);
+                
+                // Log routing info
+                setTimeout(function() {
+                    var $location = injector.get('$location');
+                    var $route = injector.get('$route');
+                    console.log('Current URL:', $location.url());
+                    console.log('Routes:', $route.routes);
+                }, 100);
+            } catch(e) {
+                console.error('✗ Bootstrap error:', e.message);
+                console.error('Stack:', e.stack);
+                document.body.innerHTML = '<div style="padding: 40px; color: red; font-size: 18px; font-weight: bold;">Bootstrap Error: ' + e.message + '</div>';
+            }
+        });
+    </script>
 </body>
 </html>

@@ -1,14 +1,10 @@
 // Main Angular App Module
 var alumniApp = angular.module('alumniApp', [
-    'ngRoute',
-    'ngMaterial',
-    'ngAnimate',
-    'ngAria',
-    'ngMessages'
+    'ngRoute'
 ]);
 
-// Configure routing
-alumniApp.config(['$routeProvider', '$mdThemingProvider', function($routeProvider, $mdThemingProvider) {
+// Configure routing and location
+alumniApp.config(['$routeProvider', function($routeProvider) {
     
     // Define routes
     $routeProvider
@@ -67,14 +63,9 @@ alumniApp.config(['$routeProvider', '$mdThemingProvider', function($routeProvide
         .otherwise({
             redirectTo: '/login'
         });
-
-    // Configure Material Theme
-    $mdThemingProvider.theme('default')
-        .primaryPalette('blue')
-        .accentPalette('orange');
 }]);
 
-// Run block - initialize app state
+// Run block - initialize app state  
 alumniApp.run(['$rootScope', '$location', 'AuthService', function($rootScope, $location, AuthService) {
     
     // Check authentication on route change

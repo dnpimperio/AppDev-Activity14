@@ -1,7 +1,5 @@
 // Directory Controller
-alumniApp.controller('DirectoryController', ['$scope', 'DataService',
-function($scope, DataService) {
-    
+alumniApp.controller('DirectoryController', ['$scope', 'DataService', function($scope, DataService) {
     $scope.allAlumni = DataService.getAlumni();
     $scope.searchText = '';
     $scope.selectedFilter = 'all';

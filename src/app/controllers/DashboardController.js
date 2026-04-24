@@ -1,6 +1,5 @@
 // Dashboard Controller
-alumniApp.controller('DashboardController', ['$scope', 'AuthService', 'DataService', '$location',
-function($scope, AuthService, DataService, $location) {
+alumniApp.controller('DashboardController', ['$scope', 'AuthService', 'DataService', '$location', function($scope, AuthService, DataService, $location) {
     
     $scope.currentUser = AuthService.getCurrentUser();
     
@@ -94,9 +93,9 @@ function($scope, AuthService, DataService, $location) {
     // Quick actions
     $scope.quickActions = [
         { title: 'Events', icon: '📅', description: 'Find alumni events', count: 2, link: '/events' },
-        { title: 'Documents', icon: '📄', description: 'Request documents', count: 3, link: '#' },
-        { title: 'Jobs', icon: '💼', description: 'Browse job board', count: 2, link: '#' },
-        { title: 'Donate', icon: '❤️', description: 'Support the university', count: 0, link: '#' }
+        { title: 'Documents', icon: '📄', description: 'Request documents', count: 3, link: '/notifications' },
+        { title: 'Jobs', icon: '💼', description: 'Browse job board', count: 2, link: '/directory' },
+        { title: 'Donate', icon: '❤️', description: 'Support the university', count: 0, link: '/profile' }
     ];
     
     // Notification helper functions

@@ -1,6 +1,5 @@
 // Calendar Controller
-alumniApp.controller('CalendarController', ['$scope', '$location', 'DataService',
-function($scope, $location, DataService) {
+alumniApp.controller('CalendarController', ['$scope', '$location', 'DataService', function($scope, $location, DataService) {
     
     // Initialize calendar
     $scope.currentDate = new Date(2026, 1, 14); // February 14, 2026

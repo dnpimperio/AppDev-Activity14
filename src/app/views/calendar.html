@@ -1,7 +1,7 @@
 <div class="calendar-page">
     <!-- Header Bar -->
     <div class="calendar-header-bar">
-        <button class="hamburger-btn" ng-click="toggleSidebar()">☰</button>
+        <button class="hamburger-btn btn btn-link" ng-click="toggleSidebar()">☰</button>
         <div class="header-title">
             <h1>Alumni Calendar</h1>
             <p>2026 events and activities</p>
@@ -9,13 +9,13 @@
     </div>
 
     <!-- Calendar Widget -->
-    <md-card class="calendar-widget">
-        <md-card-content>
+    <div class="card calendar-widget">
+        <div class="card-body">
             <!-- Month Navigation -->
             <div class="month-navigation">
-                <button md-button class="nav-btn" ng-click="previousMonth()">‹</button>
+                <button class="btn btn-outline-secondary nav-btn" ng-click="previousMonth()">‹</button>
                 <h2 class="month-display">{{getMonthYear()}}</h2>
-                <button md-button class="nav-btn" ng-click="nextMonth()">›</button>
+                <button class="btn btn-outline-secondary nav-btn" ng-click="nextMonth()">›</button>
             </div>
 
             <!-- Day Headers -->
@@ -43,12 +43,12 @@
                     </div>
                 </div>
             </div>
-        </md-card-content>
-    </md-card>
+        </div>
+    </div>
 
     <!-- Legend -->
-    <md-card class="legend-card">
-        <md-card-content>
+    <div class="card legend-card">
+        <div class="card-body">
             <h3>Legend</h3>
             <div class="legend-items">
                 <div class="legend-item" ng-repeat="type in eventTypes">
@@ -56,22 +56,22 @@
                     <span class="legend-label">{{type.name}}</span>
                 </div>
             </div>
-        </md-card-content>
-    </md-card>
+        </div>
+    </div>
 
     <!-- Events List -->
     <div class="events-section">
         <h2>Events in {{getMonthYear()}}</h2>
         
         <div class="events-list">
-            <md-card class="event-card" ng-repeat="event in getEventsForMonth()" ng-click="showEventDetails(event)">
-                <md-card-content>
+            <div class="card event-card mb-3" ng-repeat="event in getEventsForMonth()" ng-click="showEventDetails(event)">
+                <div class="card-body">
                     <div class="event-card-wrapper">
                         <div class="event-indicator" ng-style="{'background-color': event.typeColor}"></div>
                         <div class="event-card-content">
                             <div class="event-badge">
-                                <span class="event-type-badge" ng-style="{'background-color': event.typeColor}">{{event.type}}</span>
-                                <span class="event-date">{{event.date | date:'MMM d'}}</span>
+                                <span class="badge" ng-style="{'background-color': event.typeColor}">{{event.type}}</span>
+                                <span class="event-date ms-2">{{event.date | date:'MMM d'}}</span>
                             </div>
                             <h3 class="event-title">{{event.title}}</h3>
                             <div class="event-meta">
@@ -84,8 +84,8 @@
                             </div>
                         </div>
                     </div>
-                </md-card-content>
-            </md-card>
+                </div>
+            </div>
         </div>
 
         <div ng-if="getEventsForMonth().length === 0" class="empty-state">
@@ -94,17 +94,17 @@
     </div>
 
     <!-- Event Details Modal -->
-    <div class="event-modal-overlay" ng-if="showEventModal" ng-click="closeEventModal()"></div>
-    <md-card class="event-details-modal" ng-if="showEventModal" ng-click="$event.stopPropagation()">
+    <div class="modal-overlay" ng-if="showEventModal" ng-click="closeEventModal()"></div>
+    <div class="card event-details-modal" ng-if="showEventModal" ng-click="$event.stopPropagation()">
         <div class="modal-header">
-            <h2>Event Details</h2>
-            <button class="close-btn" ng-click="closeEventModal()">✕</button>
+            <h2 class="modal-title">Event Details</h2>
+            <button class="btn-close close-btn" ng-click="closeEventModal()" aria-label="Close">✕</button>
         </div>
 
-        <div class="modal-content">
+        <div class="modal-content card-body">
             <div class="event-header">
-                <span class="event-type-badge" ng-style="{'background-color': selectedEvent.typeColor}">{{selectedEvent.type}}</span>
-                <span class="event-badge-dot" ng-style="{'background-color': selectedEvent.typeColor}"></span>
+                <span class="badge" ng-style="{'background-color': selectedEvent.typeColor}">{{selectedEvent.type}}</span>
+                <span class="event-badge-dot ms-2" ng-style="{'background-color': selectedEvent.typeColor}"></span>
             </div>
 
             <h1 class="modal-title">{{selectedEvent.title}}</h1>
@@ -140,15 +140,15 @@
                 <p class="description-text">{{selectedEvent.description}}</p>
             </div>
 
-            <div class="event-callout">
+            <div class="alert alert-info">
                 <p>Interested? Visit the <strong>Events</strong> tab to register for this event.</p>
             </div>
 
-            <button md-button class="close-modal-btn" ng-click="closeEventModal()">
+            <button class="btn btn-outline-secondary close-modal-btn" ng-click="closeEventModal()">
                 Close
             </button>
         </div>
-    </md-card>
+    </div>
 
 </div>
 

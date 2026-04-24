@@ -6,48 +6,56 @@
     </div>
 
     <!-- Category Filter Tabs -->
-    <md-tabs md-selected="0">
-        <md-tab ng-repeat="category in categories" label="{{category}}">
-            <!-- Featured Stories (only show on "All News") -->
-            <div ng-if="category === 'All News' && featuredStories.length > 0">
-                <h2 style="padding: 20px 0 10px 0; color: #1e3a8a;">Featured Stories</h2>
-                <div ng-repeat="story in featuredStories">
-                    <md-card style="margin: 16px 0;">
-                        <img ng-src="{{story.image}}" class="md-card-image" style="width: 100%; height: 200px; object-fit: cover;">
-                        <md-card-content>
-                            <md-chip ng-style="{backgroundColor: story.categoryColor}">
-                                {{story.category}}
-                            </md-chip>
-                            <p style="color: #999; font-size: 12px; margin: 8px 0;">{{story.date | date:'MMM d, y'}}</p>
-                            <h3 style="margin: 8px 0; color: #1e3a8a;">{{story.title}}</h3>
-                            <p>{{story.description}}</p>
-                        </md-card-content>
-                    </md-card>
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item" role="presentation" ng-repeat="category in categories">
+            <button class="nav-link" ng-click="selectTab(category)" ng-class="{'active': activeTab === category}" type="button">{{category}}</button>
+        </li>
+    </ul>
+
+    <div class="tab-content mt-4">
+        <!-- Featured Stories (only show on "All News") -->
+        <div ng-if="activeTab === 'All News' && featuredStories.length > 0">
+            <h2 class="mb-3">Featured Stories</h2>
+            <div ng-repeat="story in featuredStories" class="mb-3">
+                <div class="card">
+                    <img ng-src="{{story.image}}" class="card-img-top" style="height: 200px; object-fit: cover;">
+                    <div class="card-body">
+                        <span class="badge" ng-style="{backgroundColor: story.categoryColor}">
+                            {{story.category}}
+                        </span>
+                        <p class="text-muted small mt-2">{{story.date | date:'MMM d, y'}}</p>
+                        <h3 class="card-title">{{story.title}}</h3>
+                        <p class="card-text">{{story.description}}</p>
+                    </div>
                 </div>
             </div>
+        </div>
 
-            <!-- News List for Selected Category -->
-            <div>
-                <div ng-repeat="article in (category === 'All News' ? newsList : (newsList | filter:{category:category}))">
-                    <md-card style="margin: 16px 0; cursor: pointer;" ng-click="readMore(article)">
-                        <div style="display: flex; gap: 12px;">
-                            <img ng-src="{{article.image}}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 4px;">
-                            <md-card-content style="flex: 1; padding: 12px 12px 12px 0;">
-                                <md-chip ng-style="{backgroundColor: article.categoryColor}">
-                                    {{article.category}}
-                                </md-chip>
-                                <h4 style="margin: 8px 0 4px 0; color: #1e3a8a;">{{article.title}}</h4>
-                                <p style="margin: 0 0 4px 0; color: #666; font-size: 13px;">{{article.description}}</p>
-                                <p style="margin: 0; color: #999; font-size: 11px;">{{article.date | date:'MMM d, y'}}</p>
-                            </md-card-content>
+        <!-- News List for Selected Category -->
+        <div>
+            <div ng-repeat="article in (activeTab === 'All News' ? newsList : (newsList | filter:{category:activeTab}))" class="mb-3">
+                <div class="card" ng-click="readMore(article)" style="cursor: pointer;">
+                    <div class="row g-0">
+                        <div class="col-md-3">
+                            <img ng-src="{{article.image}}" class="img-fluid rounded-start" style="height: 100px; width: 100%; object-fit: cover;">
                         </div>
-                    </md-card>
-                </div>
-
-                <div ng-if="(category === 'All News' ? newsList : (newsList | filter:{category:category})).length === 0" style="padding: 40px 20px; text-align: center; color: #999;">
-                    <p>No news found in this category.</p>
+                        <div class="col-md-9">
+                            <div class="card-body">
+                                <span class="badge" ng-style="{backgroundColor: article.categoryColor}">
+                                    {{article.category}}
+                                </span>
+                                <h4 class="card-title mt-2">{{article.title}}</h4>
+                                <p class="card-text" style="color: #666; font-size: 13px;">{{article.description}}</p>
+                                <p class="text-muted small">{{article.date | date:'MMM d, y'}}</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </md-tab>
-    </md-tabs>
+
+            <div ng-if="(activeTab === 'All News' ? newsList : (newsList | filter:{category:activeTab})).length === 0" class="alert alert-info text-center">
+                <p>No news found in this category.</p>
+            </div>
+        </div>
+    </div>
 </div>

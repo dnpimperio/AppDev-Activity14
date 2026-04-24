@@ -1,6 +1,5 @@
 // Notifications Controller
-alumniApp.controller('NotificationsController', ['$scope', 'DataService',
-function($scope, DataService) {
+alumniApp.controller('NotificationsController', ['$scope', 'DataService', function($scope, DataService) {
     $scope.notifications = DataService.getNotifications();
     
     // Map notification types to icons and colors

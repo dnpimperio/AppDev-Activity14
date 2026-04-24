@@ -3850,10 +3850,22 @@ button, input, textarea, select {
     padding: 24px;
 }
 
+.profile-page-web {
+    background: #f8fafc;
+    min-height: calc(100vh - 128px);
+    padding-bottom: 40px;
+}
+
 .profile-content {
     max-width: 1000px;
     margin: 0 auto;
     padding: 24px;
+}
+
+.profile-card,
+.section-card,
+.nav-card {
+    background: white;
 }
 
 /* Sections */

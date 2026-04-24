@@ -1,6 +1,5 @@
 // Profile Controller
-alumniApp.controller('ProfileController', ['$scope', 'AuthService', '$location',
-function($scope, AuthService, $location) {
+alumniApp.controller('ProfileController', ['$scope', 'AuthService', '$location', function($scope, AuthService, $location) {
     
     // User profile data
     $scope.profile = {

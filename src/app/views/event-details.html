@@ -1,45 +1,43 @@
 <div class="event-details-page">
-    <div class="event-details-header">
-        <button class="btn" ng-click="backToEvents()">← Back to Events</button>
+    <div class="event-details-header mb-4">
+        <button class="btn btn-outline-secondary" ng-click="backToEvents()">← Back to Events</button>
     </div>
     
-    <div class="event-details-container" ng-if="event">
-        <div class="event-details-image">
-            <img ng-src="{{event.image}}" alt="{{event.title}}">
-        </div>
+    <div class="event-details-container card" ng-if="event">
+        <img ng-src="{{event.image}}" class="card-img-top event-details-image" style="max-height: 400px; object-fit: cover;">
         
-        <div class="event-details-content">
-            <h1>{{event.title}}</h1>
-            <span class="category-badge-large">{{event.category}}</span>
+        <div class="card-body event-details-content">
+            <h1 class="card-title">{{event.title}}</h1>
+            <span class="badge bg-primary">{{event.category}}</span>
             
-            <div class="event-info">
-                <div class="info-section">
+            <div class="event-info mt-4">
+                <div class="info-section mb-4">
                     <h3>Date & Time</h3>
                     <p>{{event.date | date:'EEEE, MMMM d, y'}}</p>
                     <p>{{event.time}}</p>
                 </div>
                 
-                <div class="info-section">
+                <div class="info-section mb-4">
                     <h3>Location</h3>
                     <p>{{event.location}}</p>
                 </div>
                 
-                <div class="info-section">
+                <div class="info-section mb-4">
                     <h3>About This Event</h3>
                     <p>{{event.description}}</p>
                 </div>
                 
-                <div class="info-section">
+                <div class="info-section mb-4">
                     <h3>Capacity</h3>
-                    <div class="capacity-bar">
-                        <div class="capacity-filled" style="width: {{(event.registered / event.capacity) * 100}}%"></div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: {{(event.registered / event.capacity) * 100}}%" ng-style="{'width': (event.registered / event.capacity) * 100 + '%'}"></div>
                     </div>
-                    <p>{{event.registered}} of {{event.capacity}} spots taken</p>
+                    <p class="mt-2">{{event.registered}} of {{event.capacity}} spots taken</p>
                 </div>
             </div>
             
-            <div class="event-actions-large">
-                <button class="btn btn-primary btn-large" 
+            <div class="event-actions-large mt-4">
+                <button class="btn btn-primary btn-lg" 
                         ng-click="register()"
                         ng-disabled="event.registered >= event.capacity || event.userRegistered">
                     {{event.userRegistered ? 'You are Registered' : 'Register for Event'}}

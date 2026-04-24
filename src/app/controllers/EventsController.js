@@ -1,7 +1,5 @@
 // Events Controller
-alumniApp.controller('EventsController', ['$scope', '$location', 'DataService',
-function($scope, $location, DataService) {
-    
+alumniApp.controller('EventsController', ['$scope', '$location', 'DataService', function($scope, $location, DataService) {
     $scope.activeTab = 'upcoming';
     $scope.searchQuery = '';
     $scope.sidebarOpen = false;
@@ -242,6 +240,13 @@ function($scope, $location, DataService) {
             alumni.connected = true;
         }
     };
+    
+    $scope.getAlumni = function() {
+        return $scope.directoryAlumni;
+    };
+    
+    // Expose alumni directly to scope for ng-repeat
+    $scope.alumni = $scope.directoryAlumni;
     
     $scope.getAlumniCount = function() {
         return $scope.directoryAlumni.length;

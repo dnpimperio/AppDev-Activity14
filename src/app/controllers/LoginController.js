@@ -1,6 +1,5 @@
 // Login Controller
-alumniApp.controller('LoginController', ['$scope', '$location', 'AuthService', 
-function($scope, $location, AuthService) {
+alumniApp.controller('LoginController', ['$scope', '$location', 'AuthService', function($scope, $location, AuthService) {
     $scope.loginForm = {};
     $scope.passwordVisibility = {};
     

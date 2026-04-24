@@ -1,14 +1,14 @@
 <div class="academic-records-page">
     <!-- Header -->
     <div class="page-header">
-        <button class="back-btn" md-button ng-click="goBack()">← Back</button>
+        <button class="back-btn btn btn-outline-secondary" ng-click="goBack()">← Back</button>
         <h1>Academic Records</h1>
-        <button class="edit-btn" md-button>✏️ EDIT</button>
+        <button class="edit-btn btn btn-primary">✏️ EDIT</button>
     </div>
 
     <!-- Profile Summary -->
-    <md-card class="profile-summary">
-        <md-card-content>
+    <div class="card profile-summary">
+        <div class="card-body">
             <div class="summary-info">
                 <img ng-src="{{profile.avatar}}" alt="{{profile.fullName}}" class="summary-avatar">
                 <div class="summary-text">
@@ -16,29 +16,33 @@
                     <p>{{profile.degree}} • {{profile.studentId}}</p>
                 </div>
             </div>
-        </md-card-content>
-    </md-card>
+        </div>
+    </div>
 
     <!-- Saved Academic Information -->
-    <md-card class="content-card">
-        <md-card-title>📋 Saved Academic Information</md-card-title>
-        <md-card-subtitle>Auto-synced from university records</md-card-subtitle>
-        <md-card-content>
+    <div class="card content-card">
+        <div class="card-header">
+            <h5 class="card-title">📋 Saved Academic Information</h5>
+            <h6 class="card-subtitle text-muted">Auto-synced from university records</h6>
+        </div>
+        <div class="card-body">
             <div class="info-field">
-                <label># Student ID</label>
+                <label class="form-label"># Student ID</label>
                 <div class="field-value read-only">{{academicRecords.studentId}}</div>
             </div>
             <div class="info-field">
-                <label>🎓 Degree Program</label>
+                <label class="form-label">🎓 Degree Program</label>
                 <div class="field-value read-only">{{academicRecords.degree}}</div>
             </div>
-        </md-card-content>
-    </md-card>
+        </div>
+    </div>
 
     <!-- Honors & Awards -->
-    <md-card class="content-card">
-        <md-card-title>🏆 Honors & Awards</md-card-title>
-        <md-card-content>
+    <div class="card content-card">
+        <div class="card-header">
+            <h5 class="card-title">🏆 Honors & Awards</h5>
+        </div>
+        <div class="card-body">
             <div class="honors-list">
                 <div class="honor-item" ng-repeat="honor in academicRecords.honors">
                     <span class="honor-icon">{{honor.icon}}</span>
@@ -48,19 +52,19 @@
                     </div>
                 </div>
             </div>
-        </md-card-content>
-    </md-card>
+        </div>
+    </div>
 
     <!-- Info Message -->
-    <div class="info-message">
+    <div class="alert alert-info mt-3">
         <span class="info-icon">ℹ️</span>
         <p>This information will be automatically used when applying for alumni services.</p>
     </div>
 
     <!-- Actions -->
-    <div class="actions-section">
-        <button md-button class="action-button primary">Use This Information for Applications</button>
-        <button md-button class="action-button secondary">Request a Record Update</button>
+    <div class="actions-section mt-4">
+        <button class="btn btn-primary action-button">Use This Information for Applications</button>
+        <button class="btn btn-secondary action-button ms-2">Request a Record Update</button>
     </div>
 </div>
 

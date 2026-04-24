@@ -1,6 +1,5 @@
 // Academic Records Controller
-alumniApp.controller('AcademicRecordsController', ['$scope', '$location', 'DataService',
-function($scope, $location, DataService) {
+alumniApp.controller('AcademicRecordsController', ['$scope', '$location', 'DataService', function($scope, $location, DataService) {
     
     // User profile data
     $scope.profile = {

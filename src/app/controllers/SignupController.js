@@ -1,6 +1,5 @@
 // Signup Controller
-alumniApp.controller('SignupController', ['$scope', '$location', 'AuthService', 
-function($scope, $location, AuthService) {
+alumniApp.controller('SignupController', ['$scope', '$location', 'AuthService', function($scope, $location, AuthService) {
     $scope.signupForm = {};
     $scope.passwordVisibility = {};
     

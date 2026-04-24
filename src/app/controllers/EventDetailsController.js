@@ -1,6 +1,5 @@
 // Event Details Controller
-alumniApp.controller('EventDetailsController', ['$scope', '$routeParams', 'DataService', '$location',
-function($scope, $routeParams, DataService, $location) {
+alumniApp.controller('EventDetailsController', ['$scope', '$routeParams', 'DataService', '$location', function($scope, $routeParams, DataService, $location) {
     
     $scope.event = DataService.getEventById($routeParams.eventId);
     
